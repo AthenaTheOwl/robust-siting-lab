@@ -1,11 +1,10 @@
 # robust-siting-lab
 
-A data center gets announced on a campus in Arizona. The lab scores three candidate
-sites and finds that one carries 2.2% more expected cost than the cheapest option
-once you price in grid delay, water shortfall, and silicon delay. That 2.2% is the
-regret on the announced choice — the part the press release doesn't mention. It is
-also a function of three hand-set risk weights: scale them by 0.5 and it drops to
-0.006 (about 0.07%); scale them by 0.485 or less and the announced site is the cheapest.
+In the toy benchmark, the Arizona candidate has the lowest construction cost.
+It finishes 2.2% above the cheapest site after the model adds grid delay, water
+shortfall and silicon delay. Its water input alone can change the choice.
+Keep the other inputs fixed and move its water-shortfall risk from 0.30 to 0.29.
+Arizona goes from second place to first.
 
 ## What it does
 
@@ -18,11 +17,29 @@ them into one number.
 
 robust-siting-lab adds them into one number. It takes a set of candidate sites, each
 with a capex and three risk fields, weights them, and ranks the sites by expected
-cost. Then it looks at the site that was actually announced and reports the regret:
-how much the announced choice costs over the optimum. v0.1 ships one toy benchmark as
-a checked-in instance, scored deterministically. The model and the regret math are
-the point; the data adapter is deliberately small. Every numeric field carries a
-public-source-shaped citation URL, and the gate runs with no network access.
+cost. The benchmark designates Arizona as the announced choice and reports the
+gap between its score and the lowest score. All three candidates and their
+numeric inputs are illustrative. The agency links in the fixture identify
+possible source families for a real study.
+
+### What would change the Arizona decision?
+
+The toy input is 0.41. With a water weight of 1.8, moving it to 0.30 gives
+Arizona a score of 9.488 against west Texas at 9.474. At 0.29 Arizona scores
+9.470. The tie occurs near 0.2922. The demo's water-shortfall control lets you
+try both sides while holding the other inputs fixed.
+
+A real Arizona project illustrates what evidence you would need. Glendale
+approved Project Eagle/Baccara on October 27. The city identifies EPCOR as its
+water provider. It describes closed-loop cooling for the data centers and water
+consumption by the proposed gas turbines. The developer's water-use comparison
+is a projection. Separate those demands and establish the site's actual service
+terms before assigning it a shortage probability. [City of Glendale project FAQ](https://www.glendaleaz.gov/files/assets/city/v/1/communications/documents/newsroom/press-releases/2026/project-eagle_baccara-faqs.pdf)
+
+Reclamation's November 16 probable-minimum study projects basin reservoir
+operations under low inflows. It supplies no probability of interrupted service
+for this customer. Neither document supplies the toy model's 0.41 input.
+[Reclamation's November study](https://www.usbr.gov/lc/region/g4000/24mo/2026/NOV26_MIN.pdf)
 
 ## Try it
 
@@ -34,6 +51,7 @@ python -m robust_siting_lab show
 
 ```
 robust-siting-lab - joint grid/water/silicon siting risk, instance=toy_public
+Illustrative sites and risk inputs. Arizona is the benchmark's assumed choice.
 3 candidate site(s), ranked by expected cost (lower is better)
 
 rank  site            expected cost   note
@@ -108,6 +126,10 @@ Regenerate the checked result:
 ```powershell
 python -m robust_siting_lab solve --instance benchmarks/toy_public.json --out results/toy_public.json
 ```
+
+For your own instance, `solve --instance campus.json --out result.json` writes
+`result.json` and its matching regret record, `result.report.jsonl`. Omitting
+`--out` writes `campus.result.json` and `campus.result.report.jsonl` beside the input.
 
 ## Layout
 

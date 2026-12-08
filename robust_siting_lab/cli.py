@@ -59,8 +59,22 @@ def _validate(_args: argparse.Namespace) -> int:
 
 
 def _solve(args: argparse.Namespace) -> int:
+    instance = Path(args.instance)
+    bundled = instance.resolve() == DEFAULT_INSTANCE.resolve()
+    if args.out:
+        result = Path(args.out)
+    elif bundled:
+        result = DEFAULT_RESULT
+    else:
+        result = instance.with_name(f"{instance.stem}.result.json")
+    if bundled and result.resolve() == DEFAULT_RESULT.resolve():
+        report = DEFAULT_REPORT
+    else:
+        report = result.with_name(f"{result.stem}.report.jsonl")
+    if instance.resolve() in {result.resolve(), report.resolve()}:
+        raise SystemExit("choose an output path distinct from the input instance")
     try:
-        payload = _write_outputs(Path(args.instance), Path(args.out), DEFAULT_REPORT)
+        payload = _write_outputs(instance, result, report)
     except OSError as exc:
         # missing file, a directory in place of the file, permission denied
         raise SystemExit(f"cannot read instance {args.instance}: {exc}")
@@ -96,6 +110,8 @@ def _show(_args: argparse.Namespace) -> int:
     announced = solution["announced_site"]
 
     print(f"robust-siting-lab - joint grid/water/silicon siting risk, instance={solution['instance_id']}")
+    if solution["instance_id"] == "toy_public":
+        print("Illustrative sites and risk inputs. Arizona is the benchmark's assumed choice.")
     print(f"{len(rows)} candidate site(s), ranked by expected cost (lower is better)\n")
     header = f"{'rank':>4}  {'site':<14} {'expected cost':>14}   note"
     print(header)
@@ -155,7 +171,7 @@ def build_parser() -> argparse.ArgumentParser:
     validate.set_defaults(func=_validate)
     solve = sub.add_parser("solve", help="solve an instance")
     solve.add_argument("--instance", default=str(DEFAULT_INSTANCE))
-    solve.add_argument("--out", default=str(DEFAULT_RESULT))
+    solve.add_argument("--out", help="result JSON (custom instances default to <input>.result.json)")
     solve.set_defaults(func=_solve)
     show = sub.add_parser("show", help="print a readable ranked siting result")
     show.set_defaults(func=_show)

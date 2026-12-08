@@ -54,6 +54,8 @@ selected = solution["selected_site"]
 announced = solution["announced_site"]
 
 st.subheader(f"instance: {solution['instance_id']}")
+if solution["instance_id"] == "toy_public":
+    st.caption("Illustrative sites and risk inputs. Arizona is the benchmark's assumed choice.")
 
 c1, c2, c3 = st.columns(3)
 c1.metric("optimal site", selected, help="lowest expected cost")
@@ -211,7 +213,7 @@ default_idx = (
     if site_ids else 0
 )
 announced_pick = st.selectbox(
-    "announced choice (the site already publicly committed to)",
+    "announced choice to compare against the optimum",
     site_ids, index=default_idx,
 )
 
