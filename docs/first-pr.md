@@ -19,9 +19,9 @@ Microsoft instances. Those land in spec 0003 alongside the paper draft.
 
 New:
 
-- `pyproject.toml` — Python 3.11, `uv`, `pyscipopt`, `highspy`,
+- `pyproject.toml`: Python 3.11, `uv`, `pyscipopt`, `highspy`,
   `numpy`, `pydantic`, `jsonschema`, `click`
-- `cli/main.py` — `click` group with `solve` and `regret`
+- `cli/main.py`: `click` group with `solve` and `regret`
 - `src/__init__.py`
 - `src/model/two_stage_stochastic.py`
 - `src/scenarios/grid_uncertainty.py`
@@ -46,9 +46,9 @@ New:
 
 Modified:
 
-- `README.md` — replace placeholder "How to run" with the real commands
-- `specs/0001-foundation/tasks.md` — check off the spec-0002 rows
-- `AGENTS.md` — point Gates section at real scripts
+- `README.md`: replace placeholder "How to run" with the real commands
+- `specs/0001-foundation/tasks.md`: check off the spec-0002 rows
+- `AGENTS.md`: point Gates section at real scripts
 
 ## Verification
 

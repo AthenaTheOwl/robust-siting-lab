@@ -1,4 +1,4 @@
-# AGENTS.md — robust-siting-lab
+# AGENTS.md: robust-siting-lab
 
 Operating contract for AI agents (Claude, Codex, Cursor) working in this
 repo. Conventions match the rest of the AthenaTheOwl portfolio so an
@@ -37,13 +37,13 @@ These roles exist in the spec ledger; v0 does not implement them.
 ## Gates (will land in spec 0002)
 
 - `voice_lint.py` mirrored from athena-site
-- `spec_check.py` — every `R-RST-*` ID is implemented or tested by the
+- `spec_check.py`: every `R-RST-*` ID is implemented or tested by the
   time its parent PR merges
-- `validate_schemas.py` — every `benchmarks/*.json` validates against
+- `validate_schemas.py`: every `benchmarks/*.json` validates against
   `benchmarks/schema.json`
-- `regret_reported.py` — every solver run that publishes a result must
+- `regret_reported.py`: every solver run that publishes a result must
   include a regret bound against a stated baseline
-- `sources_only_public.py` — every benchmark instance must cite a
+- `sources_only_public.py`: every benchmark instance must cite a
   publicly accessible filing or report for each input fact
 
 ## Out of scope
