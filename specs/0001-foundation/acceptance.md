@@ -1,4 +1,4 @@
-# Spec 0001 — Acceptance (RobustSiting)
+# Spec 0001: Acceptance (RobustSiting)
 
 v0 (this scaffold PR) is done when:
 

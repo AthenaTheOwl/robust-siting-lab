@@ -12,7 +12,7 @@ A siting decision pretends to be about land and dollars. It's really about three
 clocks that don't agree: the interconnection queue, the water table, and the chip
 order. A campus with the lowest capex can still be the wrong site if the grid won't
 energize it, the river won't supply it, or the silicon won't arrive. Those risks sit
-in separate filings — FERC, the Bureau of Reclamation, BIS, the SEC — and nobody adds
+in separate filings (FERC, the Bureau of Reclamation, BIS, the SEC), and nobody adds
 them into one number.
 
 robust-siting-lab adds them into one number. It takes a set of candidate sites, each
@@ -85,7 +85,7 @@ optimum (spec 0001, R-RST-007) needs scenarios, which v0.1 does not model.
 
 ## Live demo
 
-A Streamlit app (`streamlit_app.py`) wraps the same result as an interactive page —
+A Streamlit app (`streamlit_app.py`) wraps the same result as an interactive page:
 the ranked-site table, the optimal/announced/regret metrics, how the announced regret
 moves when the risk weights are scaled, and the cost weights with their source
 citations. It reads the committed `results/toy_public.json`; no network,
@@ -108,9 +108,9 @@ repo `AthenaTheOwl/robust-siting-lab`, branch `main`, main file `streamlit_app.p
 robust-siting-lab is the decision layer over the same buildout the energy repos track.
 The risk fields it weights come from the projects that score them upstream:
 
-- [grid-silicon](https://github.com/AthenaTheOwl/grid-silicon) — scores how much of an
+- [grid-silicon](https://github.com/AthenaTheOwl/grid-silicon): scores how much of an
   announced megawatt is real, which is the grid-delay risk before it's a weight here.
-- [site-atlas](https://github.com/AthenaTheOwl/site-atlas) — the civic-data front end
+- [site-atlas](https://github.com/AthenaTheOwl/site-atlas): the civic-data front end
   over the same queue these candidate sites are drawn from.
 
 ## Run it in full

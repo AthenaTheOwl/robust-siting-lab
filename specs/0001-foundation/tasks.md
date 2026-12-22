@@ -1,6 +1,6 @@
-# Spec 0001 — Tasks (RobustSiting)
+# Spec 0001: Tasks (RobustSiting)
 
-First PR (the scaffold — this commit):
+First PR (the scaffold, this commit):
 
 - [x] R-RST-001 scaffold: README + LICENSE + AGENTS.md + .gitignore
 - [x] R-RST-001 specs/0001-foundation/{requirements,design,tasks,acceptance}.md
